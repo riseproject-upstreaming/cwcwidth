@@ -3,6 +3,7 @@ name: Upload Python Package
 on:
   release:
     types: [published]
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -11,7 +12,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, ubuntu-24.04-riscv, windows-latest]
 
     steps:
       - uses: actions/checkout@v7
